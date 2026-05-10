@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { loginUser, clearError } from "../../redux/slices/authSlice";
 import { toast } from "react-toastify";
 import { Zap, Eye, EyeOff } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 
 const LoginPage = () => {
   const [role, setRole] = useState("employee");
@@ -47,8 +48,8 @@ const LoginPage = () => {
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Zap className="w-8 h-8 text-blue-400" />
-            <span className="text-2xl font-bold text-white">TalentAI</span>
+            <BriefcaseBusiness className="w-7 h-7 text-blue-400" />
+            <span className="text-2xl font-bold text-white">HireLoom</span>
           </div>
           <h1 className="text-2xl font-bold text-white">Sign In</h1>
         </div>
@@ -72,7 +73,7 @@ const LoginPage = () => {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className={ic}
-                placeholder="you@example.com"
+                // placeholder="you@example.com"
                 required
               />
             </div>

@@ -44,7 +44,7 @@ const EmployerSidebar = () => {
         {!collapsed && (
           <div className="flex items-center gap-2">
             <Building2 className="w-7 h-7 text-blue-400" />
-            <span className="font-bold text-lg">Hireloom</span>
+            <span className="font-bold text-lg">HireLoom</span>
           </div>
         )}
         <button

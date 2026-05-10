@@ -82,7 +82,7 @@ const EmployerJobs = () => {
                 <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
                   <span>Posted {new Date(job.createdAt).toLocaleDateString()}</span>
                   {job.deadline && <span>Deadline: {new Date(job.deadline).toLocaleDateString()}</span>}
-                  {job.salaryRange?.min && <span>💰 ${job.salaryRange.min.toLocaleString()} - ${job.salaryRange.max?.toLocaleString()}</span>}
+                  {job.salaryRange?.min && <span> ₹{job.salaryRange.min.toLocaleString()} - ₹{job.salaryRange.max?.toLocaleString()}</span>}
                 </div>
               </div>
             ))}

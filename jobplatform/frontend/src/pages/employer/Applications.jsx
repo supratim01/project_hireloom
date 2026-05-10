@@ -80,7 +80,7 @@ const Applications = () => {
                     <td className="px-4 py-3">{sb(a.status)}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
-                        <Link to={'/employer/applications/' + a._id} className="p-1.5 rounded hover:bg-gray-100 text-gray-500"><Eye className="w-4 h-4"/></Link>
+                        {/* <Link to={'/employer/applications/' + a._id} className="p-1.5 rounded hover:bg-gray-100 text-gray-500"><Eye className="w-4 h-4"/></Link> */}
                         <select value={a.status} onChange={e => updateStatus(a._id, e.target.value)} disabled={updatingId===a._id}
                           className="text-xs border border-gray-200 rounded px-2 py-1 bg-white text-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500">
                           {['Pending','Shortlisted','Hired','Rejected'].map(s => <option key={s}>{s}</option>)}

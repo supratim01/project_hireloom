@@ -9,4 +9,5 @@ router.get('/employer/all', requireRole('employer'), c.getEmployerApplications);
 router.get('/job/:jobId', requireRole('employer'), c.getJobApplications);
 router.patch('/:applicationId/status', requireRole('employer'), c.updateApplicationStatus);
 router.get('/:id', c.getApplication);
+router.get('/check-applied/:jobId', requireRole('employee'), c.checkApplied);
 module.exports = router;

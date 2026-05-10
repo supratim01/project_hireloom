@@ -99,3 +99,19 @@ exports.getApplication = async (req, res, next) => {
     res.json({ success: true, application: app });
   } catch(err) { next(err); }
 };
+
+exports.checkApplied = async (req, res, next) => {
+  try {
+    const application = await Application.findOne({
+      job: req.params.jobId,
+      employee: req.user._id,
+    });
+
+    res.json({
+      success: true,
+      applied: !!application,
+    });
+  } catch (err) {
+    next(err);
+  }
+};

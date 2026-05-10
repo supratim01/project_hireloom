@@ -48,7 +48,7 @@ const EmployeeSidebar = () => {
           <div className="flex items-center gap-2">
             {/* <Briefcase className="w-7 h-7 text-purple-400" /> */}
             <BriefcaseBusiness className="w-7 h-7 text-purple-400" />
-            <span className="font-bold text-lg">Hireloom</span>
+            <span className="font-bold text-lg">HireLoom</span>
           </div>
         )}
         <button

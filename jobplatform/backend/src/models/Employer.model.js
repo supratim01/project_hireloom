@@ -14,6 +14,13 @@ const employerSchema = new mongoose.Schema(
       logo: String,
       location: String,
     },
+    companyNameLower: {
+      type: String,
+      lowercase: true,
+      required: true,
+      trim: true,
+      unique: true,
+    },
     profileImage: String,
     refreshToken: { type: String, select: false },
     isActive: { type: Boolean, default: true },
