@@ -274,7 +274,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { registerUser, clearError } from "../../redux/slices/authSlice";
 import { toast } from "react-toastify";
-import { BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness, Pointer } from "lucide-react";
 
 const RegisterPage = () => {
   const [sp] = useSearchParams();
@@ -445,7 +445,9 @@ const RegisterPage = () => {
         {/* HEADER */}
 
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
+          <div className="flex items-center justify-center gap-2 mb-4"
+          onClick={()=> navigate('/')} style={{cursor:"pointer"}}
+          >
             <BriefcaseBusiness className="w-7 h-7 text-blue-400" />
 
             <span className="text-2xl font-bold text-white">HireLoom</span>

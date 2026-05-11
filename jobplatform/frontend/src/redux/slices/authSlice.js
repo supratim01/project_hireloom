@@ -115,6 +115,8 @@ const authSlice = createSlice({
       .addCase(getMe.rejected, (s) => {
         s.loading = false;
         s.initialized = true;
+        s.role = null;
+        s.user = null;
         s.isAuthenticated = false;
       })
       .addCase(logoutUser.fulfilled, (s) => {

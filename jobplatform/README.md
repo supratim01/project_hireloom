@@ -1,4 +1,4 @@
-# TalentAI — AI-Powered Job Recruitment Platform
+# HireLoom — Job Recruitment Platform
 
 A full-stack recruitment platform with **semantic AI matching**, **ATS scoring**, **real-time notifications**, and role-based dashboards for Employers and Employees.
 

@@ -32,7 +32,7 @@ const JobDetail = () => {
     dateOfBirth: "",
   });
   const [alreadyApplied, setAlreadyApplied] = useState(false);
-  
+
   // useEffect(() => {
   //   jobsAPI
   //     .getJob(id)
@@ -159,6 +159,10 @@ const JobDetail = () => {
                     <Clock className="w-4 h-4" />
                     {job.employmentType}
                   </span>
+                  <span className="flex items-center gap-1.5">
+                    <Calendar className="w-4 h-4" />
+                    Experience: {job.experienceRequired?(`${job.experienceRequired} Years`):"Freshers Only"}
+                  </span>
                   {job.salaryRange?.min && (
                     <span className="flex items-center gap-1.5">
                       {/* <DollarSign className="w-4 h-4" /> */}
@@ -203,25 +207,25 @@ const JobDetail = () => {
               //     Apply Now
               //   </button>
               // )
-              job.status === 'Active' && !showForm && (
-              alreadyApplied ? (
-                <button
-                  disabled
-                  className="mt-4 px-4 py-2 rounded-lg bg-green-100 text-green-700 cursor-not-allowed flex items-center gap-2"
-                >
-                  <CheckCircle className="w-4 h-4" />
-                  Already Applied
-                </button>
-              ) : (
-                <button
-                  onClick={() => setShowForm(true)}
-                  className="mt-4 btn-primary flex items-center gap-2"
-                >
-                  <Send className="w-4 h-4" />
-                  Apply Now
-                </button>
-              )
-            )
+              job.status === "Active" &&
+                !showForm &&
+                (alreadyApplied ? (
+                  <button
+                    disabled
+                    className="mt-4 px-4 py-2 rounded-lg bg-green-100 text-green-700 cursor-not-allowed flex items-center gap-2"
+                  >
+                    <CheckCircle className="w-4 h-4" />
+                    Already Applied
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => setShowForm(true)}
+                    className="mt-4 btn-primary flex items-center gap-2"
+                  >
+                    <Send className="w-4 h-4" />
+                    Apply Now
+                  </button>
+                ))
             }
           </div>
           {showForm && (

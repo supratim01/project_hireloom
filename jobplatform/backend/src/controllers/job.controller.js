@@ -311,14 +311,56 @@ exports.getMyJobs = async (req, res, next) => {
   }
 };
 
+// exports.updateJob = async (req, res, next) => {
+//   try {
+//     const job = await Job.findOne({
+//       _id: req.params.id,
+//       employer: req.user._id,
+//     });
+//     if (!job)
+//       return res.status(404).json({ success: false, message: "Not found" });
+//     const fields = [
+//       "title",
+//       "employmentType",
+//       "experienceRequired",
+//       "skills",
+//       "description",
+//       "responsibilities",
+//       "qualifications",
+//       "location",
+//       "workMode",
+//       "deadline",
+//       "status",
+//     ];
+//     fields.forEach((f) => {
+//       if (req.body[f] !== undefined) job[f] = req.body[f];
+//     });
+//     if (req.body.salaryMin || req.body.salaryMax)
+//       job.salaryRange = {
+//         min: req.body.salaryMin || job.salaryRange.min,
+//         max: req.body.salaryMax || job.salaryRange.max,
+//       };
+//     await job.save();
+//     res.json({ success: true, message: "Updated", job });
+//   } catch (err) {
+//     next(err);
+//   }
+// };
+
 exports.updateJob = async (req, res, next) => {
   try {
     const job = await Job.findOne({
       _id: req.params.id,
       employer: req.user._id,
     });
-    if (!job)
-      return res.status(404).json({ success: false, message: "Not found" });
+
+    if (!job) {
+      return res.status(404).json({
+        success: false,
+        message: "Not found",
+      });
+    }
+
     const fields = [
       "title",
       "employmentType",
@@ -332,16 +374,49 @@ exports.updateJob = async (req, res, next) => {
       "deadline",
       "status",
     ];
+
     fields.forEach((f) => {
-      if (req.body[f] !== undefined) job[f] = req.body[f];
+      if (req.body[f] !== undefined) {
+        job[f] = req.body[f];
+      }
     });
-    if (req.body.salaryMin || req.body.salaryMax)
+
+    // Salary Validation
+    const minSalary = parseInt(salaryMin);
+    const maxSalary = parseInt(salaryMax);
+
+    if (!isNaN(minSalary) && !isNaN(maxSalary)) {
+      if (maxSalary <= minSalary) {
+        return res.status(400).json({
+          success: false,
+          message: "Maximum salary must be greater than minimum salary",
+        });
+      }
+
+      if (maxSalary - minSalary < 1000) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Maximum salary must be at least 1000 greater than minimum salary",
+        });
+      }
+    }
+
+    // Update salary
+    if (req.body.salaryMin || req.body.salaryMax) {
       job.salaryRange = {
-        min: req.body.salaryMin || job.salaryRange.min,
-        max: req.body.salaryMax || job.salaryRange.max,
+        min: minSalary,
+        max: maxSalary,
       };
+    }
+
     await job.save();
-    res.json({ success: true, message: "Updated", job });
+
+    res.json({
+      success: true,
+      message: "Updated",
+      job,
+    });
   } catch (err) {
     next(err);
   }

@@ -283,8 +283,11 @@ const handleSubmit = async (e) => {
                     value={form.experienceRequired}
                     onChange={hc}
                     className={ic}
-                    placeholder="e.g. 2-4 years"
+                    placeholder="e.g. 2-4 or 0 for freshers"
                   />
+                  <p className="text-xs text-gray-500 mt-1">
+                    For freshers, enter 0 or leave blank. You can also specify a range like 2-4.
+                  </p>
                 </div>
                 <div>
                   <label className={lc}>Min Salary(INR)</label>
@@ -295,6 +298,8 @@ const handleSubmit = async (e) => {
                     onChange={hc}
                     className={ic}
                     placeholder="Per Month"
+                    required={!!form.salaryMax}
+                    min={8000}
                   />
                 </div>
                 <div>
@@ -306,6 +311,8 @@ const handleSubmit = async (e) => {
                     onChange={hc}
                     className={ic}
                     placeholder="Per Month"
+                    required={!!form.salaryMin}
+                    min={form.salaryMin ? Number(form.salaryMin) + 1000 : 9000}
                   />
                 </div>
                 <div className="col-span-2">
@@ -356,7 +363,7 @@ const handleSubmit = async (e) => {
                     onChange={hc}
                     className={ic}
                     rows={4}
-                    placeholder="Build scalable applications\nReview code\nCollaborate with team"
+                    placeholder="Build scalable applications, Review code, Collaborate with team"
                   />
                 </div>
                 <div>
@@ -367,7 +374,7 @@ const handleSubmit = async (e) => {
                     onChange={hc}
                     className={ic}
                     rows={3}
-                    placeholder="Bachelor degree in CS\n3+ years experience"
+                    placeholder="Bachelor degree in CS\n2+ years experience"
                   />
                 </div>
               </div>

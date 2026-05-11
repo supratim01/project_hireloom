@@ -47,7 +47,10 @@ const LoginPage = () => {
     <div className="min-h-screen bg-gray-900 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center gap-2 mb-4">
+          <div className="flex items-center justify-center gap-2 mb-4"
+          onClick={()=> navigate('/')}
+          style={{cursor:"pointer"}}
+          >
             <BriefcaseBusiness className="w-7 h-7 text-blue-400" />
             <span className="text-2xl font-bold text-white">HireLoom</span>
           </div>
@@ -73,7 +76,7 @@ const LoginPage = () => {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className={ic}
-                // placeholder="you@example.com"
+                placeholder="Enter your registered email"
                 required
               />
             </div>
@@ -102,6 +105,14 @@ const LoginPage = () => {
                   )}
                 </button>
               </div>
+              <div className="flex justify-end">
+                  <p
+                    to="/forgot-password"
+                    className="text-blue-400 hover:text-blue-300 text-sm font-medium ml-40"
+                  >
+                    Forgot password?{" "}
+                  </p>
+                </div>
             </div>
             <button
               type="submit"
@@ -118,7 +129,7 @@ const LoginPage = () => {
               )}
             </button>
           </form>
-          
+
           <p className="text-center text-sm text-gray-400 mt-5">
             Don't have an account?{" "}
             <Link

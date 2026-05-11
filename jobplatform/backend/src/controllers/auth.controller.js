@@ -345,16 +345,65 @@ exports.refreshToken = async (req, res, next) => {
   }
 };
 
-exports.logout = async (req, res, next) => {
+// exports.logout = async (req, res, next) => {
+//   try {
+//     req.user.refreshToken = null;
+//     await req.user.save({ validateBeforeSave: false });
+//     clearRefreshTokenCookie(res);
+//     res.json({ success: true, message: "Logged out" });
+//   } catch (err) {
+//     next(err);
+//   }
+// };
+
+exports.logout = async (
+  req,
+  res
+) => {
+
   try {
-    req.user.refreshToken = null;
-    await req.user.save({ validateBeforeSave: false });
-    clearRefreshTokenCookie(res);
-    res.json({ success: true, message: "Logged out" });
+
+    const Model =
+      req.userRole ===
+      "employer"
+
+        ? Employer
+        : Employee;
+
+    await Model.findByIdAndUpdate(
+      req.user._id,
+      {
+        refreshToken: null,
+      }
+    );
+
+    clearRefreshTokenCookie(
+      res
+    );
+
+    return res.json({
+      success: true,
+
+      message:
+        "Logged out",
+    });
+
   } catch (err) {
-    next(err);
+
+    console.error(
+      "Logout Error:",
+      err
+    );
+
+    return res.status(500).json({
+      success: false,
+
+      message:
+        "Logout failed",
+    });
   }
 };
+
 
 exports.getMe = (req, res) =>
   res.json({ success: true, user: req.user, role: req.userRole });

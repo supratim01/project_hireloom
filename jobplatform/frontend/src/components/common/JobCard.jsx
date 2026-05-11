@@ -1,8 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { MapPin, Clock, DollarSign, Bookmark, Zap } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { MapPin, Clock, DollarSign, Bookmark, Zap, Calendar } from "lucide-react";
 
 const JobCard = ({ job, onSave, isSaved, showMatch }) => {
+  const navigate = useNavigate();
   const fmt = (n) =>
     n
       ? new Intl.NumberFormat("en-US", {
@@ -19,13 +20,17 @@ const JobCard = ({ job, onSave, isSaved, showMatch }) => {
         : null;
 
   return (
-    <div className="card hover:shadow-md transition-shadow group">
+    <div
+      className="card hover:shadow-md transition-shadow group"
+      onClick={() => navigate("/employee/jobs/" + job._id)}
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <Link
               to={"/employee/jobs/" + job._id}
               className="text-base font-semibold text-gray-900 hover:text-blue-600 transition-colors line-clamp-1"
+              onClick={(e) => e.stopPropagation()}
             >
               {job.title}
             </Link>
@@ -47,12 +52,12 @@ const JobCard = ({ job, onSave, isSaved, showMatch }) => {
               <Clock className="w-3 h-3" />
               {job.employmentType}
             </span>
+            {/* <span className="flex items-center gap-1">
+              <Zap className="w-3 h-3" />
+              {job.experienceRequired || 0} Years Exp
+            </span> */}
             {salary && (
-              <span className="flex items-center gap-1">
-                {/* <DollarSign className="w-3 h-3" /> */}
-                
-                {salary}
-              </span>
+              <span className="flex items-center gap-1">{salary}</span>
             )}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -74,7 +79,10 @@ const JobCard = ({ job, onSave, isSaved, showMatch }) => {
           </span>
           {onSave && (
             <button
-              onClick={() => onSave(job._id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSave(job._id);
+              }}
               className={`p-1.5 rounded-lg transition-colors ${isSaved ? "text-blue-600 bg-blue-50" : "text-gray-400 hover:text-gray-600 hover:bg-gray-100"}`}
             >
               <Bookmark

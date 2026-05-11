@@ -134,8 +134,8 @@ const EmployeeDashboard = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-base font-semibold flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-purple-600" />
-                    AI Recommended Jobs
+                    {/* <Zap className="w-4 h-4 text-purple-600" /> */}
+                    Recommended Jobs
                   </h2>
                   <Link
                     to="/employee/jobs"
